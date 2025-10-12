@@ -1,0 +1,730 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    Welcome Delivery Boy!!<br>
+    <a href="{% url 'DeliveryBoy:Myprofile' %}">My Profile</a><br>
+    <a href="{% url 'DeliveryBoy:ViewOrders' %}">View Orders</a>
+</body>
+</html> -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Pharma&mdash;Online Pharmacy Shop</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Rubik:400,700|Crimson+Text:400,400i" rel="stylesheet">
+  <link rel="stylesheet" href="{%static 'Main/fonts/icomoon/style.css'%}">
+
+  <link rel="stylesheet" href="{%static 'Main/css/bootstrap.min.css'%}">
+  <link rel="stylesheet" href="{%static 'Main/css/magnific-popup.css'%}">
+  <link rel="stylesheet" href="{%static 'Main/css/jquery-ui.css'%}">
+  <link rel="stylesheet" href="{%static 'Main/css/owl.carousel.min.css'%}">
+  <link rel="stylesheet" href="{%static 'Main/css/owl.theme.default.min.css'%}">
+   
+  
+  <link rel="stylesheet" href="{%static 'Main/css/aos.css'%}">
+   
+  <link rel="stylesheet" href="{%static 'Main/css/style.css'%}">
+  
+</head>
+<body>
+
+  <div class="site-wrap">
+
+
+    <div class="site-navbar ">
+
+      <div class="search-wrap">
+        <div class="container">
+          <a href="#" class="search-close js-search-close"><span class="icon-close2"></span></a>
+          <form action="#" method="post">
+            <input type="text" class="form-control" placeholder="Search keyword and hit enter...">
+          </form>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="logo">
+            <div class="site-logo">
+                <a href="{% url 'Guest:Index'%}" style="text-decoration: none; color: inherit;">Pharma</a>
+            </div>
+        </div>        
+          <div class="main-nav d-none d-lg-block">
+            <nav class="site-navigation text-right text-md-center" role="navigation">
+              <ul class="site-menu js-clone-nav d-none d-lg-block">
+                <li class="active"><a href="{% url 'DeliveryBoy:Homepage'%}">Home</a></li>
+                <li><a href="{% url 'DeliveryBoy:Myprofile'%}">My Profile</a></li>
+                <li><a href="{% url 'DeliveryBoy:ViewOrders'%}">View Orders</a></li>
+                <li><a href="{% url 'DeliveryBoy:logout'%}">Log Out</a></li>
+              </ul>
+            </nav>
+          </div>
+          <!-- <div class="icons">
+            <a href="#" class="icons-btn d-inline-block js-search-open"><span class="icon-search"></span></a>
+            <a href="cart.html" class="icons-btn d-inline-block bag">
+              <span class="icon-shopping-bag"></span>
+              <span class="number">2</span>
+            </a> -->
+
+            
+            <a href="#" class="site-menu-toggle js-menu-toggle ml-3 d-inline-block d-lg-none"><span
+                class="icon-menu"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<div class="site-blocks-cover" style="background-image:url('{% static "Main/images/hero_1.jpg" %}');">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7 mx-auto order-lg-2 align-self-center">
+        <div class="site-block-cover-content text-center">
+          <h2 class="sub-title">We deliver more than packages – we deliver trust</h2>
+          <h1>Hi, Welcome Delivery Boy</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+              <!-- <p>
+                <a href="#" class="btn btn-primary px-5 py-3">Shop Now</a>
+              </p> -->
+
+              <div class="site-section">
+                <div class="container">
+                  <div class="row align-items-stretch section-overlap">
+                    <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
+                      <div class="banner-wrap text-white h-100" style="background-color: #ff4d4d;">
+                        <a href="#" class="h-100 text-white" style="text-decoration: none; display: block; padding: 20px;">
+                          <h5>Free <br> Shipping</h5>
+                          <p>Top-Quality Products, Hassle-Free Shopping!</p>
+                        </a>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
+                      <div class="banner-wrap text-dark h-100" style="background-color: #ffd700;">
+                        <a href="#" class="h-100 text-dark" style="text-decoration: none; display: block; padding: 20px;">
+                          <h5>Secure <br> Payment</h5>
+                          <p>Secure Payment & Trusted Service!</p>
+                        </a>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
+                      <div class="banner-wrap text-white h-100" style="background-color: #4d79ff;">
+                        <a href="#" class="h-100 text-white" style="text-decoration: none; display: block; padding: 20px;">
+                          <h5>Fast <br> Delivery</h5>
+                          <p>Fast Delivery & Excellent Support!</p>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+
+    <!-- <title>Popular Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        h2 {
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .product h3 {
+            margin: 10px 0;
+            color: #333;
+        }
+        .price {
+            font-size: 18px;
+            color: #e74c3c;
+        }
+        .price del {
+            color: #999;
+            margin-right: 5px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style> -->
+</head>
+<body>
+    <div class="container">
+      <title>Popular Products</title>
+      <!-- <style>
+          body {
+              font-family: Arial, sans-serif;
+              background-color: #f8f8f8;
+              margin: 0;
+              padding: 0;
+              text-align: center;
+          }
+          .container {
+              max-width: 1200px;
+              margin: 20px auto;
+              padding: 20px;
+          }
+          h2 {
+              text-transform: uppercase;
+              margin-bottom: 20px;
+          }
+          .grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+              gap: 20px;
+              justify-content: center;
+          }
+          .product {
+              background: white;
+              padding: 15px;
+              border-radius: 10px;
+              box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+              transition: transform 0.3s ease-in-out;
+          }
+          .product:hover {
+              transform: translateY(-5px);
+          }
+          .product img {
+              width: 100%;
+              height: auto;
+              border-radius: 10px;
+          }
+          .product h3 {
+              margin: 10px 0;
+              color: #333;
+          }
+          .price {
+              font-size: 18px;
+              color: #e74c3c;
+          }
+          .price del {
+              color: #999;
+              margin-right: 5px;
+          }
+          .btn {
+              display: inline-block;
+              margin-top: 20px;
+              padding: 10px 20px;
+              background: #007bff;
+              color: white;
+              text-decoration: none;
+              border-radius: 5px;
+          }
+          .button-box {
+    background: #f8f9fa; /* Light background */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+}
+
+.btn-custom {
+    display: inline-block;
+    background: #007bff; /* Blue Color */
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s ease-in-out, transform 0.2s;
+}
+
+.btn-custom:hover {
+    background: #0056b3; /* Darker Blue on Hover */
+    transform: scale(1.05);
+} -->
+
+      </style>
+  </head>
+  <body>
+      <div class="container">
+        <div class="title-section text-center col-12 mb-4">
+          <h2 class="text-uppercase font-weight-bold">Popular products</h2>
+      </div>
+        <div class="grid">
+            <div class="product">
+                <img src="{% static 'Main/images/product_01.png' %}" alt="Bioderma">
+                <h3>Bioderma</h3>
+                <p class="price">₹55.00</p>
+            </div>
+            <div class="product">
+                <img src="{% static 'Main/images/product_02.png' %}" alt="Chanca Piedra">
+                <h3>Chanca Piedra</h3>
+                <p class="price">₹70.00</p>
+            </div>
+            <div class="product">
+                <img src="{% static 'Main/images/product_03.png' %}" alt="Umcka Cold Care">
+                <h3>Umcka Cold Care</h3>
+                <p class="price">₹120.00</p>
+            </div>
+            <div class="product">
+                <img src="{% static 'Main/images/product_04.png' %}" alt="Cetyl">
+                <h3>Cetyl</h3>
+                <p class="price">₹20.00</p>
+            </div>
+            <div class="product">
+                <img src="{% static 'Main/images/product_05.png' %}" alt="CLA Core">
+                <h3>CLA Core</h3>
+                <p class="price">₹38.00</p>
+            </div>
+            <div class="product">
+                <img src="{% static 'Main/images/product_06.png' %}" alt="Citricin">
+                <h3>Citricin</h3>
+                <p class="price">₹38.00</p>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center mt-4">
+          <div class="button-box text-center">
+              <a href="shop.html" class="btn-custom">View All Products</a>
+          </div>
+      </div>
+      
+      
+      
+        
+        <style>
+         .section-title {
+                text-align: center;
+                font-size: 2rem;
+                font-weight: bold;
+                text-transform: uppercase;
+                color: #333;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 3px solid #007bff;
+                display: inline-block;
+            }
+            /* Grid container */
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+                padding: 20px;
+                justify-content: center;
+            }
+        
+            /* Product card */
+            .product {
+                background: #fff;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                text-align: center;
+                transition: transform 0.3s, box-shadow 0.3s;
+            }
+        
+            .product:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            }
+        
+            /* Styling the images */
+            .product img {
+                width: 120px;
+                height: auto;
+                display: block;
+                margin: 0 auto 10px;
+            }
+        
+            /* Styling the price */
+            .price {
+                font-size: 1.2rem;
+                font-weight: bold;
+                color: #ff5733;
+            }
+        
+            /* Button styling */
+            .btn {
+                display: block;
+                width: fit-content;
+                margin: 20px auto;
+                padding: 10px 20px;
+                background: #007bff;
+                color: #fff;
+                text-align: center;
+                text-decoration: none;
+                font-size: 1rem;
+                border-radius: 5px;
+                transition: background 0.3s;
+            }
+        
+            .btn:hover {
+                background: #0056b3;
+            }
+        </style>
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>New Products</title>
+    
+        <!-- Bootstrap CSS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    
+        <!-- Owl Carousel CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+        <style>
+            .product-card {
+                border-radius: 10px;
+                transition: transform 0.3s ease-in-out;
+                overflow: hidden;
+                background: #fff;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+    
+            .product-card:hover {
+                transform: translateY(-5px);
+            }
+    
+            .product-img {
+                border-top-left-radius: 10px;
+                border-top-right-radius: 10px;
+                height: 200px;
+                object-fit: cover;
+                width: 100%;
+            }
+    
+            .price {
+                font-size: 1.2rem;
+                font-weight: bold;
+                color: #007bff;
+            }
+    
+            .btn-outline-primary {
+                border-radius: 20px;
+            }
+        </style>
+    </head>
+    <body>
+
+  <style>
+      .product-card {
+          border-radius: 12px;
+          overflow: hidden;
+          background: #fff;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+          padding: 10px;
+      }
+
+      .product-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .product-img {
+          width: 100%;
+          height: 180px; /* Adjusted image height */
+          object-fit: cover; /* Ensures proper aspect ratio */
+          border-radius: 8px;
+      }
+
+      .price {
+          font-size: 1.2rem;
+          font-weight: bold;
+          color: #007bff;
+      }
+
+      /* Custom navigation arrows */
+      .owl-nav {
+          position: absolute;
+          top: 50%;
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          transform: translateY(-50%);
+      }
+
+      .owl-prev, .owl-next {
+          background: rgba(0, 0, 0, 0.5) !important;
+          color: #fff !important;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          font-size: 20px !important;
+      }
+
+      .owl-prev:hover, .owl-next:hover {
+          background: rgba(0, 0, 0, 0.8) !important;
+      }
+  </style>
+</head>
+<body>
+
+<div class="site-section bg-light py-5">
+  <div class="container">
+      <div class="row">
+          <div class="title-section text-center col-12 mb-4">
+              <h2 class="text-uppercase font-weight-bold">New Products</h2>
+          </div>
+      </div>
+      <div class="row">
+          <div class="col-md-12 block-3 products-wrap">
+              <div class="nonloop-block-3 owl-carousel">
+                  
+                  <div class="card product-card border-0">
+                      <a href="shop-single.html">
+                          <img src="{% static 'Main/images/product_01.png' %}" class="product-img" alt="Product 1">
+                      </a>
+                      <div class="card-body text-center">
+                          <h5 class="card-title">Product One</h5>
+                          <p class="price">120.00</p>
+                      </div>
+                  </div>
+
+                  <div class="card product-card border-0">
+                      <a href="shop-single.html">
+                          <img src="{% static 'Main/images/product_02.png' %}" class="product-img" alt="Product 2">
+                      </a>
+                      <div class="card-body text-center">
+                          <h5 class="card-title">Product Two</h5>
+                          <p class="price">150.00</p>
+                      </div>
+                  </div>
+
+                  <div class="card product-card border-0">
+                      <a href="shop-single.html">
+                          <img src="{% static 'Main/images/product_03.png' %}" class="product-img" alt="Product 3">
+                      </a>
+                      <div class="card-body text-center">
+                          <h5 class="card-title">Product Three</h5>
+                          <p class="price">200.00</p>
+                      </div>
+                  </div>
+
+                  <div class="card product-card border-0">
+                      <a href="shop-single.html">
+                          <img src="{% static 'Main/images/product_04.png' %}" class="product-img" alt="Product 4">
+                      </a>
+                      <div class="card-body text-center">
+                          <h5 class="card-title">Product Four</h5>
+                          <p class="price">180.00</p>
+                      </div>
+                  </div>
+
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Owl Carousel JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script>
+$(document).ready(function(){
+  $(".nonloop-block-3").owlCarousel({
+      loop: false,
+      margin: 20,
+      nav: true,
+      navText: ['<span class="owl-prev">&#10094;</span>', '<span class="owl-next">&#10095;</span>'],
+      autoplay: true,
+      autoplayTimeout: 3000,
+      responsive: {
+          0: { items: 1 },
+          768: { items: 2 },
+          1024: { items: 3 }
+      }
+  });
+});
+</script>
+
+
+<div class="site-section">
+  <div class="container">
+    <div class="row">
+      <div class="title-section text-center col-12">
+        <h2 class="text-uppercase">Testimonials</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 block-3 products-wrap">
+        <div class="nonloop-block-3 no-direction owl-carousel">
+    
+          <div class="testimony">
+            <blockquote>
+              <img src="{%static 'Main/images/person_1.jpg'%}" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+              <p>&ldquo;"Pharma E-Store is my go-to for all medical needs. Fast delivery, authentic products, and great customer service. Highly recommended!"&rdquo;</p>
+            </blockquote>
+
+            <p>&mdash; Rebecca Santhosh</p>
+          </div>
+    
+          <div class="testimony">
+            <blockquote>
+              <img src="{%static 'Main/images/person_2.jpg'%}" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+              <p>&ldquo;"I was hesitant about ordering medicines online, but Pharma E-Store made it so easy and reliable. Their products are exactly what my doctor prescribed!"&rdquo;</p>
+            </blockquote>
+          
+            <p>&mdash; Aarav M</p>
+          </div>
+    
+          <div class="testimony">
+            <blockquote>
+              <img src="{%static 'Main/images/person_3.jpg'%}" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+              <p>&ldquo;"As a medical professional, I appreciate their commitment to quality. The product details are accurate, and the expert-rated tag makes all the difference."&rdquo;</p>
+            </blockquote>
+          
+            <p>&mdash; Hadi Ahamed</p>
+          </div>
+    
+          <div class="testimony">
+            <blockquote>
+              <img src="{%static 'Main/images/person_4.jpg'%}" alt="Image" class="img-fluid w-25 mb-4 rounded-circle">
+              <p>&ldquo;"Excellent customer experience. The interface is clean, the prices are fair, and I love that they only stock trusted brands."&rdquo;</p>
+            </blockquote>
+          
+            <p>&mdash; Andrew Neel</p>
+          </div>
+    
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="site-section bg-secondary bg-image" style="background-image: url('{%static '/Main/images/bg_2.jpg' %}');">
+      ('{% static "/Main/images/welcome pic 2.jpg" %}');
+      <div class="container">
+        <div class="row align-items-stretch">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <a href="#" class="banner-1 h-100 d-flex" style="background-image: url('{%static '/Main/images/bg_1.jpg' %}');">
+              <div class="banner-1-inner align-self-center">
+                <h2>Pharma Products</h2>
+                <p>All our products are sourced from licensed pharmaceutical manufacturers.Our medicines and supplements are recommended by healthcare professionals.
+                </p>
+              </div>
+            </a>
+          </div>
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <a href="#" class="banner-1 h-100 d-flex" style="background-image: url('{%static '/Main/images/bg_2.jpg' %}');">
+              <div class="banner-1-inner ml-auto  align-self-center">
+                <h2>Rated by Experts</h2>
+                <p>Each product comes with detailed descriptions, usage guidelines, and expert recommendations.
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
+
+            <div class="block-7">
+              <h3 class="footer-heading mb-4">About Us</h3>
+              <p>We aim to simplify your healthcare journey by combining technology, convenience, and professional support all in one digital platform.
+                Your health is our priority.   We ensure that every order is handled with precision, confidentiality, and care.
+              </p>
+            </div>
+
+          </div>
+          <div class="col-lg-3 mx-auto mb-5 mb-lg-0">
+            <h3 class="footer-heading mb-4">Quick Links</h3>
+            <ul class="list-unstyled">
+              <li><a href="{% url 'DeliveryBoy:Homepage'%}">Home</a></li>
+              <li><a href="{% url 'DeliveryBoy:ViewOrders'%}">View Orders</a></li>
+              
+            </ul>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="block-5 mb-5">
+              <h3 class="footer-heading mb-4">Contact Info</h3>
+              <ul class="list-unstyled">
+                <li class="address">Pharma E Store,Third floor of EnzaPlaza,near KSRTC Bus Stand,Muvattupuzha,Ernankulam,Kerala.PIN-680656</li>
+                <li class="phone"><a href="tel://23923929210">+91 7012443457</a></li>
+                <li class="email">pharmaestore@gmail.com</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+        <div class="row pt-5 mt-5 text-center">
+          <div class="col-md-12">
+            <p>
+              <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+              Copyright &copy;
+              <script>document.write(new Date().getFullYear());</script> All rights reserved | Pharma E Store <i class="icon-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank"
+                class="text-primary">Pharmacist</a>
+              <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{%static 'Main/js/jquery-3.3.1.min.js'%}"></script>
+  <script src="{%static 'Main/js/jquery-ui.js'%}"></script>
+  <script src="{%static 'Main/js/popper.min.js'%}"></script>
+  <script src="{%static 'Main/js/bootstrap.min.js'%}"></script>
+  <script src="{%static 'Main/js/owl.carousel.min.js'%}"></script>
+  <script src="{%static 'Main/js/jquery.magnific-popup.min.js'%}"></script>
+  <script src="{%static 'Main/js/aos.js'%}"></script>
+
+  <script src="{%static 'Main/js/main.js'%}"></script>
+
+</body>
+</html>

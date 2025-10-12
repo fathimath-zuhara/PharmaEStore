@@ -1,0 +1,161 @@
+{% extends 'DeliveryBoy/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f3e8ff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #a78bfa;
+      color: white;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .header-links a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500; /* slight bold */
+    }
+
+    .header-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #a78bfa;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    .profile-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin: 40px auto;
+    }
+
+    .profile-container img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #a78bfa;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .profile-info {
+      margin-bottom: 15px;
+    }
+
+    .profile-info label {
+      display: block;
+      font-weight: 600;
+      color: #4b0082;
+      margin-bottom: 5px;
+    }
+
+    .profile-info span {
+      display: block;
+      padding: 10px;
+      background: #f9f5ff;
+      border-radius: 8px;
+      color: #444;
+      font-weight: 500; /* slight bold for result */
+    }
+
+    .profile-actions {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .profile-actions a {
+      text-decoration: none;
+      background-color: #7c3aed;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.3s ease;
+    }
+
+    .profile-actions a:hover {
+      background-color: #6d28d9;
+    }
+  </style>
+</head>
+<body>
+  <form action="" method="post">
+    {% csrf_token %}
+    <div class="profile-container">
+      <img src="{{Deliveryboy.db_photo.url}}" alt="Profile Picture" />
+
+      <div class="profile-info">
+        <label>Name</label>
+        <span>{{Deliveryboy.db_name}}</span>
+      </div>
+
+      <div class="profile-info">
+        <label>Email</label>
+        <span>{{Deliveryboy.db_email}}</span>
+      </div>
+
+      <div class="profile-info">
+        <label>Contact</label>
+        <span>{{Deliveryboy.db_contact}}</span>
+      </div>
+
+      <div class="profile-info">
+        <label>Password</label>
+        <span>{{Deliveryboy.db_password}}</span>
+      </div>
+
+      <div class="profile-info">
+        <label>Address</label>
+        <span>{{Deliveryboy.db_address}}</span>
+      </div>
+
+      <div class="profile-actions">
+        <a href="{% url 'DeliveryBoy:Editprofile' %}">Edit Profile</a>
+        <a href="{% url 'DeliveryBoy:Changepassword' %}">Change Password</a>
+      </div>
+    </div>
+  </form>
+</body>
+</html>
+{% endblock content %}

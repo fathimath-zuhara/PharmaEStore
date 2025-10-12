@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View medicine</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="1">
+            <tr>
+                <td>Sl No</td>
+                <td>Medicine Name</td>
+                <td>Quantity type</td>
+                <td>Price</td>
+                
+            </tr>
+            {% for i in Viewmedicine %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.medicine.medicine_name}}</td>
+                <td>{{i.medicine.q_type.q_type}}</td>
+                <td>{{i.medicine.medicine_price}}</td>
+               
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>
