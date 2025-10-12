@@ -1,0 +1,139 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        .content {
+            flex: 1;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+        h2 {
+            font-size: 20px;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .nav-menu li {
+            margin: 0 15px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: auto;
+            margin-top: 20px;
+        }
+        .profile-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid #9370DB;
+        }
+        .profile-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .profile-details {
+            width: 100%;
+        }
+        .profile-details table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .profile-details th, .profile-details td {
+            border: 1px solid #9370DB;
+            padding: 8px;
+            text-align: left;
+            color: #6A5ACD;
+        }
+        .btn-group {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            padding: 10px;
+            background: #6A5ACD;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            text-align: center;
+        }
+        .btn:hover {
+            background: #483D8B;
+            transform: scale(1.05);
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #f2f2f2;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="profile-container">
+        <div class="profile-card">
+            <img src="{{User.user_photo.url}}" alt="User Photo">
+            <div class="profile-details">
+                <table>
+                    <tr><th>Name</th><td>{{User.user_name}}</td></tr>
+                    <tr><th>Email</th><td>{{User.user_email}}</td></tr>
+                    <tr><th>Contact</th><td>{{User.user_contact}}</td></tr>
+                    <tr><th>Address</th><td>{{User.user_address}}</td></tr>
+                    <tr><th>District</th><td>{{User.place.district.district_name}}</td></tr>
+                    <tr><th>Place</th><td>{{User.place.place_name}}</td></tr>
+                </table>
+            </div>
+            <div class="btn-group">
+                <a href="{% url 'User:Editprofile' %}" class="btn">EDIT PROFILE</a>
+                <a href="{% url 'User:Changepassword' %}" class="btn">CHANGE PASSWORD</a>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
+
+
+{% endblock content %}

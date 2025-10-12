@@ -1,0 +1,98 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assigned Delivery Boy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .containers {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            margin-top: 20px;
+        }
+
+        .profile-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #ccc;
+        }
+
+        .profile-card img {
+            display: block;
+            margin: 10px auto;
+            border-radius: 50%;
+            border: 3px solid #007bff;
+        }
+
+        .profile-card table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .profile-card td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .profile-card td:first-child {
+            font-weight: bold;
+            text-align: left;
+            width: 40%;
+            color: #333;
+        }
+
+        .profile-card td:last-child {
+            text-align: left;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="containers">
+        <div class="profile-card">
+            <img src="{{ book.deliveryboy.db_photo.url }}" width="100px" height="100px">
+            <table>
+                <tr>
+                    <td>Name</td>
+                    <td>{{ book.deliveryboy.db_name }}</td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>{{ book.deliveryboy.db_email }}</td>
+                </tr>
+                <tr>
+                    <td>Contact</td>
+                    <td>{{ book.deliveryboy.db_contact }}</td>
+                </tr>
+                <tr>
+                    <td>Password</td>
+                    <td>{{ book.deliveryboy.db_password }}</td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td>{{ book.deliveryboy.db_address }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+
+{% endblock content%}

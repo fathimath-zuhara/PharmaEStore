@@ -1,0 +1,105 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .edit-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid #9370DB;
+        }
+        h2 {
+            color: #6A5ACD;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 10px;
+            text-align: left;
+            color: #6A5ACD;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #9370DB;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .btn-group {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .btn {
+            padding: 10px;
+            width: 48%;
+            background: #6A5ACD;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            background: #483D8B;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <h2>Edit Profile</h2>
+        <form action="" method="post">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" value="{{User.user_name}}" name="txt_name"></td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td><input type="text" value="{{User.user_email}}" name="txt_email"></td>
+                </tr>
+                <tr>
+                    <td>Contact</td>
+                    <td><input type="text" value="{{User.user_contact}}" name="txt_contact"></td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td><textarea name="txt_address">{{User.user_address}}</textarea></td>
+                </tr>
+            </table>
+            <div class="btn-group">
+                <input type="submit" value="Submit" class="btn">
+                <input type="reset" value="Cancel" class="btn">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+
+{% endblock content%}

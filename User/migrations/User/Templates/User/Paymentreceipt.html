@@ -1,0 +1,178 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt</title>
+    <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
+    <style type="text/css">
+        body {
+            margin-top: 20px;
+            background: #eee;
+        }
+
+        /*Invoice*/
+        .payment-receipt .top-left {
+            font-size: 65px;
+            color: #3ba0ff;
+        }
+
+        .payment-receipt .top-right {
+            text-align: right;
+            padding-right: 20px;
+        }
+
+        .payment-receipt .table-row {
+            margin-left: -15px;
+            margin-right: -15px;
+            margin-top: 25px;
+        }
+
+        .payment-receipt .payment-info {
+            font-weight: 500;
+        }
+
+        .payment-receipt .table-row .table>thead {
+            border-top: 1px solid #ddd;
+        }
+
+        .payment-receipt .table-row .table>thead>tr>th {
+            border-bottom: none;
+        }
+
+        .payment-receipt .table>tbody>tr>td {
+            padding: 8px 20px;
+        }
+
+        .payment-receipt .receipt-total {
+            margin-right: -10px;
+            font-size: 16px;
+        }
+
+        .payment-receipt .last-row {
+            border-bottom: 1px solid #ddd;
+        }
+
+        @media(max-width:575px) {
+
+            .payment-receipt .top-left,
+            .payment-receipt .top-right,
+            .payment-receipt .payment-details {
+                text-align: center;
+            }
+
+            .payment-receipt .from,
+            .payment-receipt .to,
+            .payment-receipt .payment-details {
+                float: none;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 25px;
+            }
+
+            .payment-receipt p.lead,
+            .payment-receipt .from p.lead,
+            .payment-receipt .to p.lead,
+            .payment-receipt .payment-details p.lead {
+                font-size: 22px;
+            }
+
+            .payment-receipt .btn {
+                margin-top: 10px;
+            }
+        }
+
+        @media print {
+            .payment-receipt {
+                width: 900px;
+                height: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container bootstrap snippets bootdeys">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="panel panel-default payment-receipt" id="payment-receipt">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 top-left">
+                                <h3 class="marginright">Payment Receipt</h3>
+                            </div>
+                            <div class="col-sm-6 top-right">
+                                {% for i in book %}
+                                <p class="marginright">
+                                    
+                                    Date: {{ i.booking_date }}</p>
+                                    {% endfor %}
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-xs-6 from">
+                                <p class="lead marginbottom">From : Pharma E Store</p>
+                                <p>Email: pharmaestore718@gmail.com</p>
+                            </div>
+                            {% for i in book %}
+                            <div class="col-xs-6 to">
+                              
+                                <p class="lead marginbottom">To : {{ i.prescription.user.user_name }}</p>
+                                <p>{{ i.prescription.user.user_address }}</p>
+                                <p>Phone: {{ i.prescription.user.user_contact }}</p>
+                                <p>Email: {{ i.prescription.user.user_email }}</p>
+
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="row table-row">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center" style="width:5%">Sl No</th>
+                                        <th style="width:25%">Medicine Name</th>
+                                        <th class="text-right" style="width:15%">Quantity</th>
+                                        <th class="text-right" style="width:15%">Cart QTY</th>
+                                        <th class="text-right" style="width:25%">Description</th>
+                                        <th class="text-right" style="width:15%">Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in paymentreceipt %}
+                                    <tr>
+                                        <td class="text-center">{{ forloop.counter }}</td>
+                                        <td>{{ i.medicine.medicine_name }}</td>
+                                        <td class="text-right">{{ i.medicine.q_type.q_type }}</td>
+                                        <td class="text-right">{{ i.cart_qty }}</td>
+                                        <td class="text-right">{{ i.medicine_discription }}</td>
+                                        <td class="text-right">{{ i.medicine.medicine_price }}</td>
+                                        
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 margintop">
+                                <p class="lead marginbottom">THANK YOU!</p>
+                            </div>
+                            <div class="col-xs-6 text-right pull-right receipt-total">
+                                <p>Total: {{ paymentreceipt.0.booking.booking_totalamount }}</p>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="window.print()" id="payment-receipt-print">
+                    <i class="fa fa-print"></i> Print
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
+    <script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+</body>
+</html>
+{% endblock content %}

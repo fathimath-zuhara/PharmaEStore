@@ -1,0 +1,114 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Booking</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+       
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        img {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: cover;
+            display: block;
+            margin: auto;
+        }
+        a {
+            text-decoration: none;
+            color: #0066cc;
+            margin: 0 5px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .status {
+            font-weight: bold;
+            padding: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #f2f2f2;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <form action="" method="post">
+            <table>
+                <tr>
+                    <th>Sl No</th>
+                    <th>Date</th>
+                    <th>Prescription</th>
+                    <th>Status</th>
+                </tr>
+                {% for i in Mybooking %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.prescription.prescription_date}}</td>
+                    <td><img src="{{i.prescription.prescription_file.url}}" alt="Prescription"></td>
+                    <td class="status">
+                        <a href="{% url 'User:ViewMymedicine' i.id %}">View Medicine</a>
+                        {% if i.booking_status == 1 %}
+                            Payment Pending
+                            <a href="{% url 'User:payment' i.id %}">Pay Online</a>
+                            <a href="{% url 'User:cashondelivery' i.id %}">Cash On Delivery</a>
+                            <a href="{% url 'User:cancelbooking' i.id %}">Cancel Booking</a>
+                        {% elif i.booking_status == 2 %}
+                            Processing
+                            <a href="{% url 'User:paymentreceipt' i.id %}">Bill</a>
+                        {% elif i.booking_status == 3 %}
+                            Product Packed  <a href="{% url 'User:Viewdeliveryboy' i.id %}">Track Delivery</a>
+                        {% elif i.booking_status == 4 or  i.booking_status == 8 %}
+                            Product Collected
+                        {% elif i.booking_status == 7 %}
+                            Cash On Delivery - Confirmed| <a href="{% url 'User:Viewdeliveryboy' i.id %}">Track Delivery</a>
+                        {% elif i.booking_status == 10 %}
+                            Booking Cancelled
+                        {% else %}
+                            Product Delivered
+                            <a href="{% url 'User:paymentreceipt' i.id %}">Bill</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </form>
+  
+    </div>
+    
+</body>
+</html>
+
+
+{% endblock content%}

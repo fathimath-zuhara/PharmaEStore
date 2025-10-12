@@ -1,0 +1,133 @@
+{% extends 'User/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .header, .footer {
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        input[type="submit"], input[type="reset"] {
+            background-color: #f4f4f4;
+            color: black;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        input[type="submit"]:hover, input[type="reset"]:hover {
+            background-color: #ddd;
+        }
+        a {
+            text-decoration: none;
+            color: black;
+            padding: 8px 12px;
+            display: inline;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        img {
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Prescription Management System</div>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td>File</td>
+                <td><input type="file" name="txt_file" id="txt_file" required></td>
+            </tr>
+        </table>
+        <div class="button-container">
+            <input type="submit" value="Submit">
+            <input type="reset" value="Cancel">
+        </div>
+    </form>
+    <table>
+        <tr>
+            <th>Sl No</th>
+            <th>Prescription File</th>
+            <th>Date</th>
+            <th>Prescription Status</th>
+            <th>Action</th>
+        </tr>
+        {% for i in Prescription %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td><img src="{{i.prescription_file.url}}" width="100px" height="100px"/></td>
+            <td>{{i.prescription_date}}</td>
+            <td>{% if i.prescription_status == 1  %}
+                    Prescription Accepted
+                {% elif i.prescription_status == 2  %}
+                    Prescription Rejected - {{i.reject_reason}}
+                {% elif i.prescription_status == 0 %}
+                    Pending
+                {% endif %}
+            </td>
+            <td><a href="{% url 'User:deleteprescription' i.id  %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% endblock content %}
