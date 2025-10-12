@@ -1,0 +1,117 @@
+
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Booking</title>
+    <style>
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .booking-table th,
+        .booking-table td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .booking-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .booking-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .prescription-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin: 4px 0;
+            padding: 6px 12px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .action-link:hover {
+            background-color: #0056b3;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="post">
+        <table class="booking-table">
+            <tr>
+                <th>Sl No</th>
+                <th>User Name</th>
+                <th>Date</th>
+                <th>Prescription</th>
+                <th>Action</th>
+            </tr>
+            {% for i in Viewbooking %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.prescription.user.user_name }}</td>
+                <td>{{ i.prescription.prescription_date }}</td>
+                <td><img src="{{ i.prescription.prescription_file.url }}" class="prescription-img" /></td>
+                <td>
+                    <a href="{% url 'Admin:ViewBookedmedicine' i.id %}" class="action-link">View Booked Medicine</a><br>
+
+                    {% if i.booking_status == 1 %}
+                        <span class="info-text">Waiting For User Response</span>
+                    {% elif i.booking_status == 2 %}
+                        <a href="{% url 'Admin:OrderPacked' i.id %}" class="action-link">Pack Order</a>
+                    {% elif i.booking_status == 3 or i.booking_status == 7 %}
+                        <a href="{% url 'Admin:Viewdeliveryboy' i.id %}" class="action-link">Assign Delivery Boy</a>
+                    {% elif i.booking_status == 6 %}
+                        <a href="#" class="action-link">Pack Order</a>
+                    {% elif i.booking_status == 8 %}
+                        <div class="info-text">
+                            Assigned To - <span class="bold">{{i.deliveryboy.db_name}}</span><br>
+                            {{i.deliveryboy.db_email}}<br>
+                            {{i.deliveryboy.db_contact}}
+                        </div>
+                    {% elif i.booking_status == 4 %}
+                        <div class="info-text">
+                            <span class="bold">Assigned Delivery Boy:</span> {{ i.deliveryboy.db_name }}<br>
+                            <span class="bold">Contact:</span> {{ i.deliveryboy.db_contact }}
+                        </div>
+                    {% elif i.booking_status == 5 or i.booking_status == 9 %}
+                        <span class="info-text bold">Order Completed</span>
+                    {% elif i.booking_status == 10 %}
+                        <span class="info-text">Booking Cancelled</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>
+
+{% endblock content%}

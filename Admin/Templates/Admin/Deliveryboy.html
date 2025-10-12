@@ -1,0 +1,187 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delivery Boy</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      padding: 30px;
+    }
+
+    .formm {
+      max-width: 1000px;
+      margin: auto;
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table:first-of-type td {
+      padding: 12px 10px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 18px;
+      margin: 8px 4px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover,
+    input[type="reset"]:hover {
+      background-color: #0056b3;
+    }
+
+    table:last-of-type {
+      margin-top: 30px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+    }
+
+    table:last-of-type th,
+    table:last-of-type td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    table:last-of-type th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+
+    img {
+      border-radius: 5px;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <form action="" method="post" enctype="multipart/form-data" class="formm">
+    {% csrf_token %}
+    <table>
+      <tr>
+        <td>Name</td>
+        <td>
+          <input type="text" name="txt_name" value="{{data.db_name}}" required title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$" placeholder="Enter name">
+        </td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td>
+          <input type="text" name="txt_email" value="{{data.db_email}}" required placeholder="Enter Mail ID">
+        </td>
+      </tr>
+      <tr>
+        <td>Contact</td>
+        <td>
+          <input type="text" name="txt_contact" value="{{data.db_contact}}" required pattern="[7-9]{1}[0-9]{9}" title="Phone number with 7-9 and remaining 9 digits with 0-9">
+        </td>
+      </tr>
+      <tr>
+        <td>Password</td>
+        <td>
+          <input type="password" name="txt_password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required placeholder="Password">
+        </td>
+      </tr>
+      <tr>
+        <td>Address</td>
+        <td>
+          <textarea name="txt_address" required placeholder="Address">{{data.db_address}}</textarea>
+        </td>
+      </tr>
+      <tr>
+        <td>Photo</td>
+        <td>
+          <input type="file" name="file_photo" required>
+        </td>
+      </tr>
+      <tr>
+        <td>Proof</td>
+        <td>
+          <input type="file" name="file_proof" required>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="text-align:center;">
+          <input type="submit" value="Submit">
+          <input type="reset" value="Cancel">
+        </td>
+      </tr>
+    </table>
+
+    <table border="1">
+      <tr>
+        <th>Sl No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Contact</th>
+        <th>Photo</th>
+        <th>Proof</th>
+        <th colspan="2">Action</th>
+      </tr>
+      {% for i in Deliveryboy %}
+      <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{i.db_name}}</td>
+        <td>{{i.db_email}}</td>
+        <td>{{i.db_address}}</td>
+        <td>{{i.db_contact}}</td>
+        <td><img src="{{i.db_photo.url}}" width="100px" height="100px"></td>
+        <td><img src="{{i.db_proof.url}}" width="100px" height="100px"></td>
+        <td><a href="{% url 'Admin:deletedeliveryboy' i.id %}">Delete</a></td>
+        <td><a href="{% url 'Admin:editdeliveryboy' i.id %}">Edit</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </form>
+</body>
+</html>
+{% endblock content%}

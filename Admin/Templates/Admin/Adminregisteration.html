@@ -1,0 +1,73 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registeration</title>
+ </head>
+ <body>
+    <form action="" method="post">
+        {% csrf_token %} 
+        <table>
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="name" id="" value="{{edit.pharmacist_name}}" required title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$" placeholder="Enter name"></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="text" name="email" id="" value="{{edit.pharmacist_email}}" required placeholder="Enter MailId"></td>
+            </tr>
+            <tr>
+                <td>Contact</td>
+                <td><input type="text" name="contact" id="" value="{{edit.pharmacist_contact}}" required pattern="[7-9]{1}[0-9]{9}" 
+                    title="Phone number with 7-9 and remaing 9 digit with 0-9" placeholder="contact"></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="password" id="" value="{{edit.pharmacist_password}}" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" placeholder="password"></td>
+            </tr>
+            <tr>
+                <td>Qualification</td>
+                <td><input type="text" name="qualification" id="" value="{{edit.pharmacist_qualification}}" required placeholder="Enter qualification"></td>
+            </tr>
+            <tr>
+                <td>Licence ID</td>
+                <td><input type="text" name="licence" id="" value="{{edit.pharmacist_licence}}" required placeholder="licence ID"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+        <table border="1">
+            <tr>
+                <td>Sl No</td>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Contact</td>
+                <td>Password</td>
+                <td>Qualification</td>
+                <td>Licence ID</td>
+                <td>Action</td>
+            </tr>
+            {% for i in Adminregisteration %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.pharmacist_name}}</td>
+                <td>{{i.pharmacist_email}}</td>
+                <td>{{i.pharmacist_contact}}</td>
+                <td>{{i.pharmacist_password}}</td>
+                <td>{{i.pharmacist_qualification}}</td>
+                <td>{{i.pharmacist_licence}}</td>
+                <td><a href="{% url 'Admin:deletedadmin' i.id  %}">Delete</a>
+                <a href="{% url 'Admin:editadmin' i.id  %}">Edit</a></td>
+
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+ </body>
+ </html>
+ {% endblock content%}

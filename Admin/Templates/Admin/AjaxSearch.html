@@ -1,0 +1,14 @@
+<table border="1">
+    <tr>
+        <td>Photo</td>
+        <td>Name</td>
+        <td>Price</td>
+    </tr>
+    {% for i in medicine %}
+    <tr>
+        <td><img src="{{i.gallery_file.url}}"width="100px"height="100px"></td>
+        <td>{{i.medicine.medicine_name}}</td>
+        <td>{{i.medicine.medicine_price}}</td>
+    </tr>
+    {% endfor %}
+</table>

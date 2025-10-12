@@ -1,0 +1,89 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Deliveryboy</title>
+  <style>
+    /* Styling only the table inside the form */
+    .deliveryboy-table {
+      width: 95%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+    }
+
+    .deliveryboy-table th,
+    .deliveryboy-table td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .deliveryboy-table th {
+      background-color: #f2f2f2;
+      color: #333;
+    }
+
+    .deliveryboy-table tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    .deliveryboy-table img {
+      border-radius: 5px;
+      transition: transform 0.2s ease;
+    }
+
+    .deliveryboy-table img:hover {
+      transform: scale(1.05);
+    }
+
+    .deliveryboy-table a {
+      text-decoration: none;
+      color: #0066cc;
+      padding: 5px 10px;
+      border: 1px solid #0066cc;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .deliveryboy-table a:hover {
+      background-color: #0066cc;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <form action="" method="post">
+    {% csrf_token %}
+    <table class="deliveryboy-table">
+      <tr>
+        <th>Sl No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Contact</th>
+        <th>Photo</th>
+        <th>Action</th>
+      </tr>
+      {% for i in Viewdeliveryboy %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.db_name }}</td>
+        <td>{{ i.db_email }}</td>
+        <td>{{ i.db_address }}</td>
+        <td>{{ i.db_contact }}</td>
+        <td><img src="{{ i.db_photo.url }}" width="100px" height="100px"></td>
+        <td><a href="{% url 'Admin:assign' i.id bid %}">Assign Deliveryboy</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </form>
+</body>
+</html>
+
+
+{% endblock content%}

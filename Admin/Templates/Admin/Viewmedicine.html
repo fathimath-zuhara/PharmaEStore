@@ -1,0 +1,82 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Medicine</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 10px;
+    }
+
+    .formm {
+      width: 100%;
+      max-width: 800px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #e0f7e9;
+    }
+  </style>
+</head>
+<body>
+
+  <form action="" method="post" class="formm">
+    {% csrf_token %}
+    <table>
+      <tr>
+        <th>Sl No</th>
+        <th>Medicine Name</th>
+        <th>Quantity Type</th>
+        <th>Price</th>
+      </tr>
+      {% for i in Viewmedicine %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.medicine_name }}</td>
+        <td>{{ i.q_type.q_type }}</td>
+        <td>{{ i.medicine_price }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </form>
+
+</body>
+</html>
+
+{% endblock content%}

@@ -1,0 +1,155 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Complaint</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h3 {
+      color: #007bff;
+      border-left: 5px solid #007bff;
+      padding-left: 10px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #eef3f8;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      th, td {
+        font-size: 12px;
+      }
+
+      .container {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form action="" method="post">
+      {% csrf_token %}
+      
+      <h3>New Complaint</h3>
+      <table>
+        <tr>
+          <th>Sl No</th>
+          <th>User</th>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Content</th>
+          <th>Contact</th>
+          <th>Action</th>
+        </tr>
+        {% for i in data %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{i.user_id.user_name}}</td>
+          <td>{{i.comp_date}}</td>
+          <td>{{i.comp_title}}</td>
+          <td>{{i.comp_content}}</td>
+          <td>{{i.user_id.user_contact}}</td>
+          <td><a href="{% url 'Admin:complaintreply' i.id %}">Reply</a></td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <h3>Solved Complaint</h3>
+      <table>
+        <tr>
+          <th>Sl No</th>
+          <th>User</th>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Content</th>
+          <th>Contact</th>
+        </tr>
+        {% for i in data2 %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{i.user_id.user_name}}</td>
+          <td>{{i.comp_date}}</td>
+          <td>{{i.comp_title}}</td>
+          <td>{{i.comp_content}}</td>
+          <td>{{i.user_id.user_contact}}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </form>
+  </div>
+</body>
+</html>
+
+{% endblock content%}

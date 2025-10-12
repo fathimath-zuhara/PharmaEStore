@@ -1,0 +1,203 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        form table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        td {
+            padding: 12px;
+            vertical-align: middle;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .button-group input {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        input[type="reset"] {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #c82333;
+        }
+
+        table.result-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table.result-table th,
+        table.result-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        table.result-table th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        table.result-table td a {
+            margin-right: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        table.result-table td a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            table.result-table th, table.result-table td {
+                font-size: 13px;
+            }
+
+            input[type="text"], select {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Medicine Management</h1>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <td>Medicine name</td>
+                    <td>
+                        <input type="text" name="txt_medname" value="{{edit.medicine_name}}" required 
+                        title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter"
+                        pattern="^[A-Z]+[a-zA-Z ]*$" placeholder="Medicine name">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Quantity type</td>
+                    <td>
+                        <select name="sel_qtype" required>
+                            <option value="">--select--</option>
+                            {% for i in Quantitytype %}
+                                <option value="{{i.id}}"
+                                {% if i.id == edit.q_type_id %}
+                                    selected
+                                {% endif %}
+                                >{{i.q_type}}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Price</td>
+                    <td>
+                        <input type="text" name="txt_price" value="{{edit.medicine_price}}" required>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="button-group">
+                <input type="submit" value="Submit">
+                <input type="reset" value="Cancel">
+            </div>
+
+            <table class="result-table">
+                <tr>
+                    <th>Sl No</th>
+                    <th>Medicine Name</th>
+                    <th>Quantity Type</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+                {% for i in Medicine %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.medicine_name}}</td>
+                    <td>{{i.q_type.q_type}}</td>
+                    <td>{{i.medicine_price}}</td>
+                    <td>
+                        <a href="{% url 'Admin:deletemedicine' i.id  %}">Delete</a>
+                        <a href="{% url 'Admin:editmedicine' i.id  %}">Edit</a>
+                        <a href="{% url 'Admin:medphoto' i.id  %}">Gallery</a>
+                        <a href="{% url 'Admin:stock' i.id  %}">Stock</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </form>
+    </div>
+</body>
+</html>
+{% endblock content%}

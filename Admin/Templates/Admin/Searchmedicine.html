@@ -1,0 +1,126 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Medicine</title>
+    <style>
+        .search-table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        .search-table th,
+        .search-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .search-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .search-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .search-input {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .cart-link,
+        .add-cart-btn {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .cart-link:hover,
+        .add-cart-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .med-img {
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td>Medicine</td>
+                <td><input type="text" name="txt_viewmed" id="txt_viewmed" required placeholder="Search..."
+                        onkeyup="searchmedicine()" class="search-input"></td>
+            </tr>
+        </table>
+
+        <a href="{% url 'Admin:Mycart' prid %}" class="cart-link">My Cart</a>
+
+        <table class="search-table" id="result">
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
+            {% for i in Viewmedicine %}
+            <tr>
+                <td><img src="{{i.gallery_file.url}}" width="100px" height="100px" class="med-img"></td>
+                <td>{{i.medicine.medicine_name}}</td>
+                <td>{{i.medicine.medicine_price}}</td>
+                <td>{{i.total_stock}}</td>
+                <td>
+                    <a href="{% url 'Admin:Addcart'  i.medicine.id  prid %}" class="add-cart-btn">Add to Cart</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+
+    {% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location = "{% url 'Admin:Searchmedicine' prid %}";
+    </script>
+    {% endif %}
+</body>
+
+</html>
+
+{% endblock content%}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+    function searchmedicine() {
+
+        var name = document.getElementById("txt_viewmed").value
+        // console.log(name);
+
+        var ur = "{% url 'Admin:ajaxsearch' %}"
+        $.ajax({
+            url: ur,
+            data: { name: name, },
+            success: function (data) {
+                $("#result").html(data);
+            },
+        });
+    }
+
+</script>

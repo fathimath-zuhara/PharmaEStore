@@ -1,0 +1,42 @@
+{% extends 'Admin/Header.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %} 
+        <h2><center>District</center></h2>
+        <table class="table table-bordered">
+            <tr>
+                <td>District</td>
+                <td><input type="text" name="District" id="" value="{{edit.district_name}}" required></td>
+            </tr>
+            <tr>
+              <td><input type="submit" value="submit"></td>
+            </tr>
+        </table>
+        <h3 align="center">District Datas</h3>
+        <table class="table table-bordered">
+            <tr>
+                <td>Sl No </td>
+                <td>District</td>
+                <td>Action</td>
+            </tr>
+            {% for i in District %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.district_name}}</td>
+                <td><a href="{% url 'Admin:deletedistrict' i.id  %}" class="btn btn-outline-danger">Delete</a></td>
+                <td><a href="{% url 'Admin:editdistrict' i.id  %}" class="btn btn-outline-warning">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>
+{% endblock content %}
